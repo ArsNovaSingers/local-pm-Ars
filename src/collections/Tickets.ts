@@ -4,6 +4,7 @@ import { collectionAccess } from '@/lib/access'
 import { stampActor, actorFields } from '@/lib/actor'
 import { requireTrashedBeforeDelete } from '@/lib/trash'
 import { recordTicketActivity } from '@/lib/activity'
+import { notifyDuetOnCreate } from '@/lib/duet-notify'
 
 export const Tickets: CollectionConfig = {
   slug: 'tickets',
@@ -16,7 +17,7 @@ export const Tickets: CollectionConfig = {
   trash: true, // deletes go to a restorable Trash — see src/lib/trash.ts
   hooks: {
     beforeDelete: [requireTrashedBeforeDelete],
-    afterChange: [recordTicketActivity],
+    afterChange: [recordTicketActivity, notifyDuetOnCreate],
     beforeChange: [
       stampActor,
       async ({ data, req, operation, originalDoc }) => {
